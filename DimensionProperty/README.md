@@ -7,7 +7,7 @@ Version: 0.0.1
 The class of component properties which represent the dimensions of the cube.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/blob/master/DimensionProperty/doc/spec.md)
 
