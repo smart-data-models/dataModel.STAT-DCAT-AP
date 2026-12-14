@@ -1,52 +1,205 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Distribution: 
-      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/model.yaml#/Distribution"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/swagger.yaml
 info:
-  description:  |
-    This is a distribution belonging ot a dataset according to the STAT-DCAT-AP standard 1.0.1
   title: Distribution
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Distribution
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/examples/example-normalized.jsonld"
+  description: This is a distribution belonging ot a dataset according to the STAT-DCAT-AP standard 1.0.1
+  version: 0.0.3
+externalDocs:
+  description: Distribution data model
+  url: https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/tree/master/Distribution
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDistributionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Distribution
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Distribution'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Catalogue:id:LVVL:16506295
+                    type: Distribution
+                    accessURL:
+                    - http://127.0.0.1:1026/ngsi-ld/v1/entities?type=https://smartdatamodels.org/dataModel.SDMX/Observation
+                    format: JSON_LD
+                    status: Completed
+                    dateCreated: '2008-02-15T20:13:19Z'
+                    dateModified: '2020-05-07T09:44:12Z'
+                    source: ''
+                    name: ''
+                    alternateName: ''
+                    description:
+                    - Distribution of statistical data observations
+                    dataProvider: Statistical source.
+                    owner:
+                    - urn:ngsi-ld:Catalogue:items:HBYW:15307384
+                    - urn:ngsi-ld:Catalogue:items:XXDI:67367024
+                    seeAlso:
+                    - urn:ngsi-ld:Catalogue:items:DRHQ:77720826
+                    location:
+                      type: Point
+                      coordinates:
+                      - 52.5209531
+                      - 13.3256918
+                    address:
+                      streetAddress: Franklinstrasse 13
+                      addressLocality: Berlin
+                      addressRegion: Berlin
+                      addressCountry: Germany
+                      postalCode: '10587'
+                      postOfficeBoxNumber: ''
+                      streetNr: '13'
+                      district: ''
+                    areaServed: ''
+                    title:
+                    - demographic dataset
+                    - Dataset demografico
+                    page: https://cef-interstat.eu/
+                    language:
+                    - en
+                    - fr
+                    license: Financial break course now will bring nation.
+                    issued: '2023-04-08T01:19:50Z'
+                    modified: '2023-05-09T04:54:24Z'
+                    rights: open license
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.STAT-DCAT-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Catalogue:id:LVVL:16506295
+                    type: Distribution
+                    accessURL:
+                      type: Property
+                      value:
+                      - http://127.0.0.1:1026/ngsi-ld/v1/entities?type=https://smartdatamodels.org/dataModel.SDMX/Observation
+                    format:
+                      type: Property
+                      value: JSON_LD
+                    status:
+                      type: Property
+                      value: Completed
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2008-02-15T20:13:19Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-05-07T09:44:12Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: ''
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value:
+                      - Distribution of statistical data observations
+                    dataProvider:
+                      type: Property
+                      value: Statistical source.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Catalogue:items:HBYW:15307384
+                      - urn:ngsi-ld:Catalogue:items:XXDI:67367024
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Catalogue:items:DRHQ:77720826
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - 52.5209531
+                        - 13.3256918
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Franklinstrasse 13
+                        addressLocality: Berlin
+                        addressRegion: Berlin
+                        addressCountry: Germany
+                        postalCode: '10587'
+                        postOfficeBoxNumber: ''
+                        streetNr: '13'
+                        district: ''
+                    areaServed:
+                      type: Property
+                      value: ''
+                    title:
+                      type: Property
+                      value:
+                      - demographic dataset
+                      - Dataset demografico
+                    page:
+                      type: Property
+                      value: https://cef-interstat.eu/
+                    language:
+                      type: Property
+                      value:
+                      - en
+                      - fr
+                    license:
+                      type: Property
+                      value: Financial break course now will bring nation.
+                    issued:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-04-08T01:19:50Z'
+                    modified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-05-09T04:54:24Z'
+                    rights:
+                      type: Property
+                      value: open license
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.STAT-DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    Distribution:
+      $ref: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/model.yaml#/Distribution

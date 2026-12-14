@@ -1,52 +1,109 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DimensionProperty: 
-      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/model.yaml#/DimensionProperty"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/swagger.yaml
 info:
-  description:  |
-    The class of component properties which represent the dimensions of the cube.
   title: DimensionProperty
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DimensionProperty
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/examples/example-normalized.jsonld"
+  description: The class of component properties which represent the dimensions of the cube.
+  version: 0.0.1
+externalDocs:
+  description: DimensionProperty data model
+  url: https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/tree/master/DimensionProperty
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDimensionPropertyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DimensionProperty
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DimensionProperty'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DimensionProperty:d3002
+                    type: DimensionProperty
+                    language:
+                    - en
+                    - fr
+                    label:
+                      en: SDMX dimension ADJUSTMENT
+                      fr: Dimension SDMX ADJUSTMENT
+                    codeList: urn:ngsi-ld:ConceptSchema:ajustementsSaisonnier
+                    concept: urn:ngsi-ld:Concept:adjustment
+                    created: '2022-01-15T07:00:00+00:00'
+                    identifier: d3002
+                    modified: '2022-01-15T07:30:00+00:00'
+                    range: http://bauhaus/codes/AjustementSaisonnier
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DimensionProperty:d3002
+                    type: DimensionProperty
+                    language:
+                      type: Property
+                      value:
+                      - en
+                      - fr
+                    label:
+                      type: Property
+                      value:
+                        en: SDMX dimension ADJUSTMENT
+                        fr: Dimension SDMX ADJUSTMENT
+                    codeList:
+                      type: Relationship
+                      object: urn:ngsi-ld:ConceptSchema:ajustementsSaisonnier
+                    concept:
+                      type: Relationship
+                      value: urn:ngsi-ld:Concept:adjustment
+                    created:
+                      type: Property
+                      value: '2022-01-15T07:00:00+00:00'
+                    identifier:
+                      type: Property
+                      value: d3002
+                    modified:
+                      type: Property
+                      value: '2022-01-15T07:30:00+00:00'
+                    range:
+                      type: Property
+                      value: http://bauhaus/codes/AjustementSaisonnier
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    DimensionProperty:
+      $ref: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/DimensionProperty/model.yaml#/DimensionProperty

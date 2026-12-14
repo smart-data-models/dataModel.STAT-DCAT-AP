@@ -1,52 +1,113 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ConceptScheme: 
-      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/model.yaml#/ConceptScheme"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/swagger.yaml
 info:
-  description:  |
-    A SKOS concept scheme can be viewed as an aggregation of one or more SKOS concepts. Semantic relationships (links) between those concepts may also be viewed as part of a concept scheme. This definition is, however, meant to be suggestive rather than restrictive, and there is some flexibility in the formal data model stated below.
   title: ConceptScheme
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ConceptScheme
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/examples/example-normalized.jsonld"
+  description: A SKOS concept scheme can be viewed as an aggregation of one or more SKOS concepts. Semantic relationships (links) between those concepts may also be viewed as part of a concept scheme. This definition is, however, meant to be suggestive rather than restrictive, and there is some flexibility in the formal data model stated below.
+  version: 0.0.1
+externalDocs:
+  description: ConceptScheme data model
+  url: https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/tree/master/ConceptScheme
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getConceptSchemeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ConceptScheme
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ConceptScheme'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ConceptSchema:ajustementsSaisonnier
+                    type: ConceptScheme
+                    language:
+                    - en
+                    - fr
+                    hasTopConcept:
+                    - urn:ngsi-ld:Concept:C
+                    - urn:ngsi-ld:Concept:I
+                    - urn:ngsi-ld:Concept:K
+                    - urn:ngsi-ld:Concept:M
+                    - urn:ngsi-ld:Concept:N
+                    - urn:ngsi-ld:Concept:R
+                    - urn:ngsi-ld:Concept:S
+                    - urn:ngsi-ld:Concept:T
+                    - urn:ngsi-ld:Concept:W
+                    - urn:ngsi-ld:Concept:X
+                    - urn:ngsi-ld:Concept:Y
+                    - urn:ngsi-ld:Concept:_Z
+                    prefLabel:
+                      en: Ajustement saisonnier
+                      fr: Seasonal ajustments
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ConceptSchema:ajustementsSaisonnier
+                    type: ConceptScheme
+                    language:
+                      type: Property
+                      value:
+                      - en
+                      - fr
+                    hasTopConcept:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:Concept:C
+                      - urn:ngsi-ld:Concept:I
+                      - urn:ngsi-ld:Concept:K
+                      - urn:ngsi-ld:Concept:M
+                      - urn:ngsi-ld:Concept:N
+                      - urn:ngsi-ld:Concept:R
+                      - urn:ngsi-ld:Concept:S
+                      - urn:ngsi-ld:Concept:T
+                      - urn:ngsi-ld:Concept:W
+                      - urn:ngsi-ld:Concept:X
+                      - urn:ngsi-ld:Concept:Y
+                      - urn:ngsi-ld:Concept:_Z
+                    prefLabel:
+                      type: Property
+                      value:
+                        en: Ajustement saisonnier
+                        fr: Seasonal ajustments
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ConceptScheme:
+      $ref: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/model.yaml#/ConceptScheme
