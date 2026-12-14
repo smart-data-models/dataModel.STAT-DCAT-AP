@@ -7,7 +7,7 @@ Version: 0.0.3
 This is a distribution belonging ot a dataset according to the STAT-DCAT-AP standard 1.0.1
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Distribution/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/blob/master/Distribution/doc/spec.md)
 

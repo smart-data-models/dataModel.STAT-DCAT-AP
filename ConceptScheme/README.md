@@ -7,7 +7,7 @@ Version: 0.0.1
 A SKOS concept scheme can be viewed as an aggregation of one or more SKOS concepts. Semantic relationships (links) between those concepts may also be viewed as part of a concept scheme. This definition is, however, meant to be suggestive rather than restrictive, and there is some flexibility in the formal data model stated below.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/ConceptScheme/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/blob/master/ConceptScheme/doc/spec.md)
 

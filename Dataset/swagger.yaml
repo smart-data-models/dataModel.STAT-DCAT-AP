@@ -1,52 +1,118 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Dataset: 
-      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/model.yaml#/Dataset"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/swagger.yaml
 info:
-  description:  |
-    Dataset Schema meeting STAT-DCAT-AP 1.0.1 specification
   title: Dataset
-  version: "1.0.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Dataset
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/examples/example-normalized.jsonld"
+  description: Dataset Schema meeting STAT-DCAT-AP 1.0.1 specification
+  version: 1.0.0
+externalDocs:
+  description: Dataset data model
+  url: https://github.com/smart-data-models/dataModel.STAT-DCAT-AP/tree/master/Dataset
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDatasetEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Dataset
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Dataset'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dataset:dsd1
+                    type: Dataset
+                    title:
+                    - dsd1
+                    language:
+                    - en
+                    - fr
+                    description:
+                      en: Population by sex, age and local administrative unit
+                      fr: Population par sexe, âge et unité administrative locale
+                    dimension:
+                    - urn:ngsi-ld:DimensionProperty:dim-age
+                    - urn:ngsi-ld:DimensionProperty:dim-sex
+                    - urn:ngsi-ld:DimensionProperty:dim-lau
+                    attribute:
+                    - urn:ngsi-ld:AttributeProperty:unitMeasure
+                    - urn:ngsi-ld:AttributeProperty:att-nuts3
+                    statUnitMeasure:
+                    - urn:ngsi-ld:Measure:obsValue
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dataset:dsd1
+                    type: Dataset
+                    title:
+                      type: Property
+                      value:
+                      - dsd1
+                    Type:
+                      type: Property
+                      value: http://data.europa.eu/xyz
+                    language:
+                      type: Property
+                      value:
+                      - en
+                      - fr
+                    description:
+                      type: Property
+                      value:
+                        en: Population by sex, age and local administrative unit
+                        fr: Population par sexe, âge et unité administrative locale
+                    dimension:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:DimensionProperty:dim-age
+                      - urn:ngsi-ld:DimensionProperty:dim-sex
+                      - urn:ngsi-ld:DimensionProperty:dim-lau
+                    attribute:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AttributeProperty:unitMeasure
+                      - urn:ngsi-ld:AttributeProperty:att-nuts3
+                    statUnitMeasure:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Measure:obsValue
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Dataset:
+      $ref: https://smart-data-models.github.io/dataModel.STAT-DCAT-AP/Dataset/model.yaml#/Dataset
